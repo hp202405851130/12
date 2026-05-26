@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>实验十：烟台理工学院轮播图</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { padding: 20px; background: #f0f0f0; }
+        h1 { text-align: center; margin-bottom: 20px; color: #333; }
+        .row { display: flex; justify-content: center; gap: 15px; margin-bottom: 15px; }
+        .carousel { 
+            width: 300px; 
+            height: 200px; 
+            overflow: hidden; 
+            border: 2px solid #ccc;
+            border-radius: 8px;
+        }
+        .images { 
+            display: flex; 
+            width: 1500px; /* 5张图 × 300px */
+            height: 200px; 
+        }
+        img { 
+            width: 300px; 
+            height: 200px; 
+            object-fit: cover; 
+        }
+    </style>
+</head>
+<body>
+    <h1>实验十：用定时器实现轮播图动画</h1>
+
+    <!-- 第一行 -->
+    <div class="row">
+        <div class="carousel">
+            <div class="images" id="c1">
+                <img src="https://picsum.photos/id/1/300/200">
+                <img src="https://picsum.photos/id/2/300/200">
+                <img src="https://picsum.photos/id/3/300/200">
+                <img src="https://picsum.photos/id/4/300/200">
+                <img src="https://picsum.photos/id/5/300/200">
+            </div>
+        </div>
+        <div class="carousel">
+            <div class="images" id="c2">
+                <img src="https://picsum.photos/id/6/300/200">
+                <img src="https://picsum.photos/id/7/300/200">
+                <img src="https://picsum.photos/id/8/300/200">
+                <img src="https://picsum.photos/id/9/300/200">
+                <img src="https://picsum.photos/id/10/300/200">
+            </div>
+        </div>
+        <div class="carousel">
+            <div class="images" id="c3">
+                <img src="https://picsum.photos/id/11/300/200">
+                <img src="https://picsum.photos/id/12/300/200">
+                <img src="https://picsum.photos/id/13/300/200">
+                <img src="https://picsum.photos/id/14/300/200">
+                <img src="https://picsum.photos/id/15/300/200">
+            </div>
+        </div>
+    </div>
+
+    <!-- 第二行 -->
+    <div class="row">
+        <div class="carousel">
+            <div class="images" id="c4">
+                <img src="https://picsum.photos/id/16/300/200">
+                <img src="https://picsum.photos/id/17/300/200">
+                <img src="https://picsum.photos/id/18/300/200">
+                <img src="https://picsum.photos/id/19/300/200">
+                <img src="https://picsum.photos/id/20/300/200">
+            </div>
+        </div>
+        <div class="carousel">
+            <div class="images" id="c5">
+                <img src="https://picsum.photos/id/21/300/200">
+                <img src="https://picsum.photos/id/22/300/200">
+                <img src="https://picsum.photos/id/23/300/200">
+                <img src="https://picsum.photos/id/24/300/200">
+                <img src="https://picsum.photos/id/25/300/200">
+            </div>
+        </div>
+        <div class="carousel">
+            <div class="images" id="c6">
+                <img src="https://picsum.photos/id/26/300/200">
+                <img src="https://picsum.photos/id/27/300/200">
+                <img src="https://picsum.photos/id/28/300/200">
+                <img src="https://picsum.photos/id/29/300/200">
+                <img src="https://picsum.photos/id/30/300/200">
+            </div>
+        </div>
+    </div>
+
+    <!-- 第三行 -->
+    <div class="row">
+        <div class="carousel">
+            <div class="images" id="c7">
+                <img src="https://picsum.photos/id/31/300/200">
+                <img src="https://picsum.photos/id/32/300/200">
+                <img src="https://picsum.photos/id/33/300/200">
+                <img src="https://picsum.photos/id/34/300/200">
+                <img src="https://picsum.photos/id/35/300/200">
+            </div>
+        </div>
+        <div class="carousel">
+            <div class="images" id="c8">
+                <img src="https://picsum.photos/id/36/300/200">
+                <img src="https://picsum.photos/id/37/300/200">
+                <img src="https://picsum.photos/id/38/300/200">
+                <img src="https://picsum.photos/id/39/300/200">
+                <img src="https://picsum.photos/id/40/300/200">
+            </div>
+        </div>
+        <div class="carousel">
+            <div class="images" id="c9">
+                <img src="https://picsum.photos/id/41/300/200">
+                <img src="https://picsum.photos/id/42/300/200">
+                <img src="https://picsum.photos/id/43/300/200">
+                <img src="https://picsum.photos/id/44/300/200">
+                <img src="https://picsum.photos/id/45/300/200">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 页面加载完成后执行
+        window.onload = function() {
+            console.log("页面加载完成，开始初始化轮播图...");
+            
+            // 获取所有9个轮播图
+            const carousels = [];
+            for (let i = 1; i <= 9; i++) {
+                const element = document.getElementById(`c${i}`);
+                if (element) {
+                    carousels.push({
+                        element: element,
+                        position: 0,
+                        direction: 1 // 1=向右，-1=向左
+                    });
+                    console.log(`轮播图 ${i} 初始化成功`);
+                } else {
+                    console.error(`轮播图 ${i} 未找到`);
+                }
+            }
+
+            console.log(`共初始化 ${carousels.length} 个轮播图`);
+
+            // 纯定时器实现滚动（完全不用CSS animation）
+            setInterval(function() {
+                carousels.forEach(function(carousel) {
+                    // 更新位置
+                    carousel.position += carousel.direction * 2;
+                    
+                    // 无缝循环
+                    if (carousel.position <= -1500) {
+                        carousel.position = 0;
+                    }
+                    if (carousel.position >= 0) {
+                        carousel.position = -1500;
+                    }
+                    
+                    // 应用变换
+                    carousel.element.style.transform = `translateX(${carousel.position}px)`;
+                });
+            }, 16); // 约60帧/秒
+
+            console.log("滚动定时器已启动");
+
+            // 每30秒切换方向
+            setInterval(function() {
+                carousels.forEach(function(carousel) {
+                    carousel.direction *= -1;
+                });
+                console.log("所有轮播图方向已切换");
+            }, 30000); // 30秒
+
+            console.log("方向切换定时器已启动");
+        };
+    </script>
+</body>
+</html>
